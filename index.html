@@ -425,7 +425,14 @@
               transition: opacity .42s ease; }
   .ofi-desc.on { opacity: 1; pointer-events: auto; }
 
-  .ofi-marco-wrap { margin-right: 0; }
+  /* Escritorio: pantalla más chica + un teléfono al lado con las mismas vistas (la app también es responsive) */
+  .ofi-marco-wrap { margin-right: 0; display: flex; align-items: flex-end; justify-content: center; gap: 22px; }
+  .ofi-marco-wrap .ofi-marco { flex: 0 1 470px; min-width: 0; }
+  .ofi-tel { flex: 0 0 138px; background: #20303A; border-radius: 22px; padding: 6px;
+    box-shadow: 0 22px 50px -16px rgba(28,44,51,.5); }
+  .ofi-tel-pant { position: relative; background: #ECEBE7; border-radius: 17px; overflow: hidden;
+    aspect-ratio: 390 / 844; }
+  .ofi-tel .ofi-vista img { object-fit: cover; object-position: top; }
   .ofi-marco { background: #20303A; border-radius: 12px; padding: 10px;
     box-shadow: 0 22px 50px -16px rgba(28,44,51,.5); }
   .ofi-barra { display: flex; gap: 6px; padding: 0 4px 9px; }
@@ -463,7 +470,8 @@
     .ofi-txt { display: contents; }
     .ofi-cat { display: none; }
     .ofi-lede { order: 1; margin: 0 0 14px; font-size: 14px; line-height: 1.5; }
-    .ofi-marco-wrap { order: 2; margin-right: 0; }
+    .ofi-marco-wrap { order: 2; margin-right: 0; display: block; }
+    .ofi-tel { display: none; }
     .ofi-marco { padding: 8px; border-radius: 10px; }
     .ofi-barra { padding: 0 3px 7px; }
     .ofi-barra i { width: 7px; height: 7px; }
@@ -1196,6 +1204,13 @@
           <div class="ofi-vista on" data-ofi="0"><img src="assets/ofi-checklist.jpg" alt="OFI — checklist de proyecto, paso Plano taller" loading="lazy"></div>
           <div class="ofi-vista" data-ofi="1"><img src="assets/ofi-calculador.jpg" alt="OFI — calculador de pistones a gas, con vista 3D del gabinete" loading="lazy"></div>
           <div class="ofi-vista" data-ofi="2"><img src="assets/ofi-guias.jpg" alt="OFI — índice de guías y recursos de diseño" loading="lazy"></div>
+          </div>
+        </div>
+        <div class="ofi-tel" aria-hidden="true">
+          <div class="ofi-tel-pant">
+            <div class="ofi-vista on" data-ofi="0"><img src="assets/ofi-m-checklist.jpg" alt="" loading="lazy"></div>
+            <div class="ofi-vista" data-ofi="1"><img src="assets/ofi-m-calculador.jpg" alt="" loading="lazy"></div>
+            <div class="ofi-vista" data-ofi="2"><img src="assets/ofi-m-guias.jpg" alt="" loading="lazy"></div>
           </div>
         </div>
       </div>
