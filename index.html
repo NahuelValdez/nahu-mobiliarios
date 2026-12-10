@@ -106,7 +106,8 @@
     border-color: rgba(32,48,58,.32); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 8px 20px -10px rgba(32,48,58,.4); }
   #wa-flotante.sobre-papel svg { filter: none; }
   #wa-flotante:focus-visible { outline: 3px solid #20303A; outline-offset: 3px; box-shadow: 0 0 0 6px rgba(236,231,221,.9); }
-  @media (min-width: 861px) { #wa-flotante { right: 28px; bottom: 28px; } }
+  @media (min-width: 861px) { #wa-flotante { right: 28px; bottom: 28px; width: 60px; height: 60px; }
+    #wa-flotante svg { width: 30px; height: 30px; } }
   /* Guiño en reposo: una sacudida corta, como una notificación (la dispara el JS tras unos segundos quieto) */
   #wa-flotante.sacude { animation: wa-sacude 1.1s ease-in-out 1; transform-origin: 50% 20%; }
   @keyframes wa-sacude { 0%,100% { transform: rotate(0); } 10% { transform: rotate(14deg); } 25% { transform: rotate(-12deg);
@@ -1465,7 +1466,7 @@
   setInterval(__waTick, 400);
   window.addEventListener('scroll', __waTick, { passive: true });
 
-  // Guiño de atención: con el botón visible y la persona quieta ~7 s, se sacude; se repite cada ~12 s.
+  // Guiño de atención: con el botón visible y la persona quieta ~3 s, se sacude; se repite cada ~6 s.
   // Deja de hacerlo para siempre si ya lo tocaron. "Quieta" = sin scroll, toque, clic ni teclado.
   var __waAct = Date.now(), __waDesde = 0, __waUlt = 0, __waTocado = false;
   ['scroll', 'touchstart', 'pointerdown', 'keydown', 'wheel'].forEach(function (ev) {
@@ -1478,7 +1479,7 @@
     var b = document.getElementById('wa-flotante'), now = Date.now();
     if (!b || !b.classList.contains('on') || __waTocado || document.hidden) { __waDesde = 0; return; }
     if (!__waDesde) __waDesde = now;
-    if (now - Math.max(__waAct, __waDesde) < 7000 || now - __waUlt < 12000) return;
+    if (now - Math.max(__waAct, __waDesde) < 3000 || now - __waUlt < 6000) return;
     __waUlt = now;
     b.classList.remove('sacude'); void b.offsetWidth; b.classList.add('sacude');
     setTimeout(function () { b.classList.remove('sacude'); }, 1200);
