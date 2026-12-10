@@ -247,7 +247,7 @@
     /* La grilla es solo la materia prima del carrusel: en desktop nunca se muestra. Hasta que el JS la
        convierte en carrusel queda invisible (con la altura reservada para que nada salte). Si el JS
        fallara, a los 5 s se muestra igual para no dejar la sección vacía. */
-    #proyectos .grid-3:not(.cf-stage) { visibility: hidden; min-height: calc(min(540px, 44vw) * 0.75 + 26px);
+    #proyectos .grid-3:not(.cf-stage) { visibility: hidden; height: calc(min(540px, 44vw) * 0.75 + 26px); overflow: hidden;
       animation: cf-rescate 0s 5s forwards; }
     @keyframes cf-rescate { to { visibility: visible; } }
     #proyectos .cf-stage { display: block !important; position: relative;
