@@ -90,14 +90,22 @@
   /* Botón flotante de WhatsApp: aparece al llegar a Proyectos y se va al llegar a Contacto
      (ahí ya está el dato). Lo crea el JS, así que sin JS no hay botón ni nada roto. */
   #wa-flotante { position: fixed; right: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 92px); z-index: 90;
-    width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #1FA855; color: #fff;
-    box-shadow: 0 10px 26px -8px rgba(32,48,58,.55), 0 2px 6px rgba(32,48,58,.25);
+    width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+    /* vidrio claro: blanco translúcido con desenfoque, borde en degradé y brillo interno */
+    background: linear-gradient(145deg, rgba(255,255,255,.34), rgba(255,255,255,.12));
+    border: 1px solid rgba(255,255,255,.5);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 10px 24px -10px rgba(0,0,0,.55);
     opacity: 0; transform: translateY(14px) scale(.9); pointer-events: none; visibility: hidden;
-    transition: opacity .35s ease, transform .35s cubic-bezier(.2,.7,.2,1), visibility 0s linear .35s, background .2s; }
+    transition: opacity .35s ease, transform .35s cubic-bezier(.2,.7,.2,1), visibility 0s linear .35s,
+      background .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease; }
   #wa-flotante.on { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition-delay: 0s; }
-  #wa-flotante:hover { background: #178A47; }
-  #wa-flotante:focus-visible { outline: 3px solid #ECE7DD; outline-offset: 3px; }
-  #wa-flotante svg { width: 28px; height: 28px; fill: currentColor; display: block; }
+  #wa-flotante svg { width: 26px; height: 26px; fill: currentColor; display: block; filter: drop-shadow(0 1px 3px rgba(0,0,0,.45)); transition: filter .3s ease; }
+  /* sobre fondo claro liso (papel) el blanco se perdería: pasa a tinta suave */
+  #wa-flotante.sobre-papel { background: linear-gradient(145deg, rgba(32,48,58,.14), rgba(32,48,58,.05)); color: #20303A;
+    border-color: rgba(32,48,58,.32); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 8px 20px -10px rgba(32,48,58,.4); }
+  #wa-flotante.sobre-papel svg { filter: none; }
+  #wa-flotante:focus-visible { outline: 3px solid #20303A; outline-offset: 3px; box-shadow: 0 0 0 6px rgba(236,231,221,.9); }
   @media (min-width: 861px) { #wa-flotante { right: 28px; bottom: 28px; } }
   @media (prefers-reduced-motion: reduce) { #wa-flotante { transition: none; } }
 
@@ -1440,6 +1448,20 @@
     var entro = pr.top < vh * 0.55;                                   // ya se llegó a Proyectos
     var enContacto = c ? c.getBoundingClientRect().top < vh * 0.5 : false;    // Contacto ocupa más de la mitad
     b.classList.toggle('on', entro && !enContacto);
+    // Tono según lo que hay debajo: foto u oscuro → vidrio blanco; fondo claro liso → vidrio tinta.
+    if (b.classList.contains('on')) {
+      var r = b.getBoundingClientRect(), papel = true, els = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i]; if (el === b || b.contains(el)) continue;
+        if (el.tagName === 'IMG' || el.tagName === 'VIDEO' || el.tagName === 'CANVAS') { papel = false; break; }
+        var m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+        if (m && (m.length < 4 || parseFloat(m[3]) > 0.5)) {
+          var lum = (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) / 255;
+          papel = lum > 0.6; break;
+        }
+      }
+      b.classList.toggle('sobre-papel', papel);
+    }
   }
   setInterval(__waTick, 400);
   window.addEventListener('scroll', __waTick, { passive: true });
