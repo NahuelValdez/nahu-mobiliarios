@@ -430,13 +430,13 @@
     box-shadow: 0 22px 50px -16px rgba(28,44,51,.5); }
   .ofi-barra { display: flex; gap: 6px; padding: 0 4px 9px; }
   .ofi-barra i { width: 9px; height: 9px; border-radius: 50%; background: #4a5d66; display: block; }
-  /* La proporción sale de las capturas (~2,45:1), así no hay recorte ni
-     deformación, tampoco en mobile. */
+  /* 16:10, como una notebook real (capturas a 1440 × 900): la proporción de la
+     pantalla y la de las capturas coinciden, así no hay recorte ni deformación. */
   /* contain y no cover: las capturas no tienen todas la misma proporción y el
      recorte se comía las etiquetas del panel del calculador. El fondo es el
      mismo gris de la interfaz (#ECEBE7), así que el ajuste no se nota. */
   .ofi-pantalla { position: relative; background: #ECEBE7; border-radius: 6px;
-    aspect-ratio: 2.5 / 1; overflow: hidden; }
+    aspect-ratio: 16 / 10; overflow: hidden; }
   .ofi-vista img { width: 100%; height: 100%; object-fit: contain; display: block; }
   .ofi-vista { position: absolute; inset: 0; display: flex; opacity: 0;
                pointer-events: none; transition: opacity .42s ease; }
@@ -463,12 +463,16 @@
     .ofi-txt { display: contents; }
     .ofi-cat { display: none; }
     .ofi-lede { order: 1; margin: 0 0 14px; font-size: 14px; line-height: 1.5; }
-    .ofi-marco-wrap { order: 2; margin-right: 0; display: block; }
-    .ofi-tel { display: none; }
+    /* En mobile también va el teléfono: se apoya sobre la esquina de la notebook,
+       que se corre un poco a la izquierda para dejarle lugar. */
+    .ofi-marco-wrap { order: 2; margin-right: 0; display: block; position: relative; padding-bottom: 26px; }
+    .ofi-marco-wrap .ofi-marco { margin-right: 40px; }
+    .ofi-tel { display: block; position: absolute; right: 0; bottom: 0; width: 27%; max-width: 120px;
+      border-radius: 16px; padding: 4px; box-shadow: 0 14px 34px -10px rgba(28,44,51,.55); }
+    .ofi-tel-pant { border-radius: 12px; }
     .ofi-marco { padding: 8px; border-radius: 10px; }
     .ofi-barra { padding: 0 3px 7px; }
     .ofi-barra i { width: 7px; height: 7px; }
-    .ofi-pantalla { aspect-ratio: 2.5 / 1; }
     .ofi-idx { order: 3; margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr);
       border: 1.5px solid #20303A; border-radius: 10px; overflow: hidden; }
     .ofi-item { justify-content: center; min-height: 48px; padding: 0 4px; border: 0;
