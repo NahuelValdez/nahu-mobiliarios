@@ -83,7 +83,6 @@
 
   /* Links del navbar: agrandan sutil al pasar el mouse (solo desktop, indica que se puede clickear) */
   .sec-navlinks > a, .sec-navlinks > button { display: inline-block; transition: transform .25s ease; }
-  .nl-sw { display: none; }
   @media (min-width: 861px) {
     .sec-navlinks > a:hover, .sec-navlinks > button:hover { transform: scale(1.08); }
   }
@@ -164,12 +163,6 @@
     /* Antes se ocultaba en mobile porque estaba 'Ver proyectos' al lado.
        Al sacar ese botón, este quedó como único llamado a la acción. */
     .nav-cb:checked ~ .sec-navlinks { max-height: 280px; opacity: 1; }
-    /* Orden del menú en celular: Proyectos, Recorrido, Software / OFI, Contacto (en escritorio queda el orden de la barra) */
-    .sec-navlinks > a[href="#proyectos"] { order: 1; }
-    .sec-navlinks > button[data-open-recorrido] { order: 2; }
-    .sec-navlinks > a[href="#ofi"] { order: 3; }
-    .sec-navlinks > a[href="#contacto"] { order: 4; }
-    .nl-sw { display: inline; }
     /* Blur de fondo cuando el menú mobile está abierto */
     [data-screen-label].menu-open > *:not(.sec-nav) { filter: blur(6px); transition: filter .3s ease; }
     .nav-cb:checked ~ .nav-burger span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
@@ -1061,8 +1054,8 @@
     <label for="navtoggle" class="nav-burger" aria-label="Abrir menú"><span></span><span></span><span></span></label>
     <div class="sec-navlinks" style="display:flex;gap:34px;align-items:center;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;">
       <a href="#proyectos" style="color:#5f6b6f;">Proyectos</a>
-      <a href="#ofi" style="color:#5f6b6f;"><span class="nl-sw">Software / </span>OFI</a>
       <button type="button" data-open-recorrido style="font:inherit;letter-spacing:inherit;text-transform:inherit;color:#5f6b6f;background:none;border:none;padding:6px 0;cursor:pointer;">Recorrido</button>
+      <a href="#ofi" style="color:#5f6b6f;">Software / OFI</a>
       <a href="#contacto" style="color:#20303A;border-bottom:2px solid #2F6D7A;padding-bottom:2px;">Contacto</a>
     </div>
   </div>
