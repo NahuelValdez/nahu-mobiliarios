@@ -441,8 +441,17 @@
   .ofi-vista { position: absolute; inset: 0; display: flex; opacity: 0;
                pointer-events: none; transition: opacity .42s ease; }
   .ofi-vista.on { opacity: 1; pointer-events: auto; }
+  /* Varias vistas por herramienta: se turnan solas (con fundido) y avanzan al tocar la pantalla */
+  .ofi-pantalla { cursor: pointer; }
+  .ofi-vista .ofi-sub { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
+  .ofi-vista .ofi-sub.on { opacity: 1; }
+  .ofi-barra { align-items: center; }
+  .ofi-pts { display: none; margin-left: auto; gap: 5px; align-items: center; }
+  .ofi-pts.on { display: flex; }
+  .ofi-pts b { width: 5px; height: 5px; border-radius: 3px; background: #4a5d66; transition: width .3s ease, background-color .3s ease; }
+  .ofi-pts b.on { width: 14px; background: #9FB7BC; }
   @media (prefers-reduced-motion: reduce) {
-    .ofi-desc, .ofi-vista { transition: none; }
+    .ofi-desc, .ofi-vista, .ofi-vista .ofi-sub, .ofi-pts b { transition: none; }
   }
 
   @media (max-width: 860px) {
@@ -1184,30 +1193,30 @@
         <span class="ofi-cat">Software de gestión</span>
         <p class="ofi-lede">Ordena un proyecto de mobiliario de punta a punta. Desarrollo propio, en uso sobre mis propios casos.</p>
         <div class="ofi-idx" role="tablist" aria-label="Herramientas de OFI">
-        <button type="button" class="ofi-item on" data-ofi="0" role="tab" aria-selected="true"><span class="ofi-nom"><span class="ofi-largo">Calculador de pistones a gas</span><span class="ofi-corto" aria-hidden="true">Calculador</span></span><span class="ofi-num">01</span></button>
-        <button type="button" class="ofi-item" data-ofi="1" role="tab" aria-selected="false"><span class="ofi-nom"><span class="ofi-largo">Checklist de proyecto</span><span class="ofi-corto" aria-hidden="true">Checklist</span></span><span class="ofi-num">02</span></button>
-        <button type="button" class="ofi-item" data-ofi="2" role="tab" aria-selected="false"><span class="ofi-nom"><span class="ofi-largo">Guías por tipo de mueble</span><span class="ofi-corto" aria-hidden="true">Guías</span></span><span class="ofi-num">03</span></button>
+        <button type="button" class="ofi-item on" data-ofi="0" role="tab" aria-selected="true"><span class="ofi-nom"><span class="ofi-largo">Modelado 3D por código</span><span class="ofi-corto" aria-hidden="true">Modelado</span></span><span class="ofi-num">01</span></button>
+        <button type="button" class="ofi-item" data-ofi="1" role="tab" aria-selected="false"><span class="ofi-nom"><span class="ofi-largo">Calculador de herrajes</span><span class="ofi-corto" aria-hidden="true">Calculador</span></span><span class="ofi-num">02</span></button>
+        <button type="button" class="ofi-item" data-ofi="2" role="tab" aria-selected="false"><span class="ofi-nom"><span class="ofi-largo">Checklist de proyecto</span><span class="ofi-corto" aria-hidden="true">Checklist</span></span><span class="ofi-num">03</span></button>
         </div>
         <div class="ofi-descs">
-        <p class="ofi-desc on" data-ofi="0">Resuelve un cálculo que se repite en cada puerta elevable —carga, recorrido y ángulo de apertura según marca y medidas— en segundos, en vez de a mano.</p>
-        <p class="ofi-desc" data-ofi="1">Seguimiento de la toma de medidas al despiece final, para no perder información entre etapas ni depender de la memoria de una sola persona.</p>
-        <p class="ofi-desc" data-ofi="2">Manuales de diseño por tipología, con criterios y errores comunes documentados a partir de proyectos reales.</p>
+        <p class="ofi-desc on" data-ofi="0">Genera el mueble a partir de sus medidas: el modelo 3D, el código para pegar en la consola Ruby de SketchUp y el despiece listo para cortar.</p>
+        <p class="ofi-desc" data-ofi="1">Resuelve en segundos lo que antes se hacía a mano: pistones y bisagras para cada puerta elevable, según medidas, marca y placa.</p>
+        <p class="ofi-desc" data-ofi="2">Seguimiento de la toma de medidas al despiece final, para no perder información entre etapas ni depender de la memoria de una sola persona.</p>
         </div>
       </div>
       <div class="ofi-marco-wrap">
         <div class="ofi-marco">
-          <div class="ofi-barra"><i></i><i></i><i></i></div>
-          <div class="ofi-pantalla">
-          <div class="ofi-vista on" data-ofi="0"><img src="assets/ofi-calculador.jpg" alt="OFI — calculador de pistones a gas, con vista 3D del gabinete" loading="lazy"></div>
-          <div class="ofi-vista" data-ofi="1"><img src="assets/ofi-checklist.jpg" alt="OFI — checklist de proyecto, paso Plano taller" loading="lazy"></div>
-          <div class="ofi-vista" data-ofi="2"><img src="assets/ofi-guias.jpg" alt="OFI — índice de guías y recursos de diseño" loading="lazy"></div>
+          <div class="ofi-barra"><i></i><i></i><i></i><span class="ofi-pts on" data-ofi="0" aria-hidden="true"><b class="on"></b><b></b><b></b></span><span class="ofi-pts" data-ofi="1" aria-hidden="true"><b class="on"></b><b></b><b></b></span><span class="ofi-pts" data-ofi="2" aria-hidden="true"><b class="on"></b><b></b></span></div>
+          <div class="ofi-pantalla" title="Tocá para ver otra vista">
+          <div class="ofi-vista on" data-ofi="0"><img class="ofi-sub on" src="assets/ofi-gen-1.jpg" alt="OFI — Generador de muebles: cocina en L con el código para SketchUp y el despiece" loading="lazy" width="1440" height="900"><img class="ofi-sub" src="assets/ofi-gen-2.jpg" alt="OFI — La misma cocina sin frentes, para ver la estructura interna" loading="lazy" width="1440" height="900"><img class="ofi-sub" src="assets/ofi-gen-3.jpg" alt="OFI — Despiece optimizado en placas de 18 mm" loading="lazy" width="1440" height="900"></div>
+          <div class="ofi-vista" data-ofi="1"><img class="ofi-sub on" src="assets/ofi-calc-1.jpg" alt="OFI — Calculador de herrajes: gabinete elevable en 3D con pistones y bisagras" loading="lazy" width="1440" height="900"><img class="ofi-sub" src="assets/ofi-calc-2.jpg" alt="OFI — Corte lateral con las cotas de montaje del pistón" loading="lazy" width="1440" height="900"><img class="ofi-sub" src="assets/ofi-calc-3.jpg" alt="OFI — Vista frontal con la ubicación de bisagras y pistones" loading="lazy" width="1440" height="900"></div>
+          <div class="ofi-vista" data-ofi="2"><img class="ofi-sub on" src="assets/ofi-chk-1.jpg" alt="OFI — Checklist de proyecto: paso Plano taller" loading="lazy" width="1440" height="900"><img class="ofi-sub" src="assets/ofi-chk-2.jpg" alt="OFI — Checklist de proyecto: primer paso, revisión de información" loading="lazy" width="1440" height="900"></div>
           </div>
         </div>
         <div class="ofi-tel" aria-hidden="true">
           <div class="ofi-tel-pant">
-            <div class="ofi-vista on" data-ofi="0"><img src="assets/ofi-m-calculador.jpg" alt="" loading="lazy"></div>
-            <div class="ofi-vista" data-ofi="1"><img src="assets/ofi-m-checklist.jpg" alt="" loading="lazy"></div>
-            <div class="ofi-vista" data-ofi="2"><img src="assets/ofi-m-guias.jpg" alt="" loading="lazy"></div>
+            <div class="ofi-vista on" data-ofi="0"><img src="assets/ofi-m-gen.jpg" alt="" loading="lazy"></div>
+            <div class="ofi-vista" data-ofi="1"><img src="assets/ofi-m-calc.jpg" alt="" loading="lazy"></div>
+            <div class="ofi-vista" data-ofi="2"><img src="assets/ofi-m-chk.jpg" alt="" loading="lazy"></div>
           </div>
         </div>
       </div>
@@ -1795,11 +1804,38 @@
         x.classList.toggle('on', act);
         x.setAttribute('aria-selected', act ? 'true' : 'false');
       });
-      document.querySelectorAll('.ofi-desc, .ofi-vista').forEach(function (x) {
+      document.querySelectorAll('.ofi-desc, .ofi-vista, .ofi-pts').forEach(function (x) {
         x.classList.toggle('on', x.dataset.ofi === k);
       });
+      __ofiIr(0); __ofiUlt = Date.now();
     });
   })();
+
+  // Vistas de cada herramienta: cambian solas cada ~4 s (si la sección está a la vista,
+  // sin el mouse encima y sin "reducir movimiento"); tocar la pantalla pasa a la siguiente.
+  var __ofiUlt = Date.now(), __ofiSobre = false;
+  function __ofiIr(n) {
+    var v = document.querySelector('.ofi-pantalla .ofi-vista.on');
+    if (!v) return;
+    var subs = v.querySelectorAll('.ofi-sub'), pts = document.querySelectorAll('.ofi-pts.on b');
+    if (!subs.length) return;
+    var i = n === 'sig' ? ([].findIndex.call(subs, function (x) { return x.classList.contains('on'); }) + 1) % subs.length : n;
+    subs.forEach(function (x, j) { x.classList.toggle('on', j === i); });
+    pts.forEach(function (x, j) { x.classList.toggle('on', j === i); });
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.ofi-pantalla')) { __ofiIr('sig'); __ofiUlt = Date.now(); }
+  });
+  document.addEventListener('mouseover', function (e) { __ofiSobre = !!(e.target.closest && e.target.closest('.ofi-marco')); }, { passive: true });
+  setInterval(function () {
+    if (__ofiSobre || document.hidden || Date.now() - __ofiUlt < 4000) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var p = document.querySelector('.ofi-pantalla');
+    if (!p) return;
+    var r = p.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    __ofiIr('sig'); __ofiUlt = Date.now();
+  }, 500);
 </script>
 </x-dc>
 </body>
